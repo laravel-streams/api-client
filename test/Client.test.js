@@ -21,7 +21,7 @@ describe('Client', () => {
         });
 
         it('should have default request options', () => {
-            assert.strictEqual(client.options.request.mode, 'cors');
+            assert.strictEqual(client.options.request.mode, 'same-origin');
             assert.strictEqual(client.options.request.headers['X-Requested-With'], 'XMLHttpRequest');
         });
 

@@ -528,11 +528,7 @@ class $cbc2e4173dc2f076$export$6e29424e2d1846ed extends (0, $39d6e140d9c03804$ex
         this.type = options.type || 'Bearer';
     }
     async request(request, client) {
-        if (this.token) {
-            console.log('AuthorizationMiddleware: Setting token', this.type, this.token);
-            request.headers.authorization(this.type, this.token);
-            console.log('AuthorizationMiddleware: Header set, checking...', request.headers.get('Authorization'));
-        }
+        if (this.token) request.headers.authorization(this.type, this.token);
         return request;
     }
     setToken(token, type = 'Bearer') {

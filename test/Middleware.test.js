@@ -49,6 +49,33 @@ describe('Middleware', () => {
             assert.strictEqual(auth.token, 'new-token');
             assert.strictEqual(auth.type, 'Basic');
         });
+
+        it('should set the Authorization header without writing the token to the console', async () => {
+            const token = 'super-secret-token-value';
+            const auth = new AuthorizationMiddleware({ token, type: 'Bearer' });
+            const request = new FetchRequest('https://streams.test/api/entries', { method: 'GET' });
+
+            const logged = [];
+            const methods = ['log', 'info', 'debug', 'warn', 'error'];
+            const originals = methods.map((method) => {
+                const original = console[method];
+                console[method] = (...args) => logged.push(args.map(String).join(' '));
+                return [method, original];
+            });
+
+            let result;
+            try {
+                result = await auth.request(request);
+            } finally {
+                originals.forEach(([method, original]) => { console[method] = original; });
+            }
+
+            // The header must still be applied correctly.
+            assert.strictEqual(result.headers.get('Authorization'), `Bearer ${token}`);
+
+            // Regression guard: a bearer token must never reach console output.
+            assert.deepStrictEqual(logged, []);
+        });
     });
 
     describe('CriteriaMiddleware', () => {
