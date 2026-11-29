@@ -7,7 +7,7 @@
 /vendor
 /yarn.lock
 /client-api
-composer.lock
+/composer.lock
 mix-manifest.json
 package-lock.json
 .size-snapshot.json
