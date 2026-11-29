@@ -7,7 +7,7 @@
     "require": {
         "php": "^8.2",
         "guzzlehttp/guzzle": "^7.2",
-        "laravel/framework": "^12.71",
+        "laravel/framework": "v12.70.2",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.8",
         "streams/api": "^1.0",
