@@ -23,6 +23,10 @@ jobs:
         working-directory: schemas/fixture
         run: composer install --no-interaction --prefer-dist
 
+      - name: Audit fixture dependencies
+        working-directory: schemas/fixture
+        run: composer audit --locked --abandoned=ignore --format=summary
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
