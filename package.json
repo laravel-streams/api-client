@@ -5,6 +5,16 @@
     "publishConfig": {
         "access": "public"
     },
+    "files": [
+        "dist",
+        "src",
+        "types",
+        "README.md",
+        "QUICKSTART.md",
+        "MIGRATION.md",
+        "CHANGELOG.md",
+        "LICENSE.md"
+    ],
     "source": "src/index.js",
     "main": "dist/index.js",
     "module": "dist/module.js",
