@@ -16,6 +16,16 @@
             "import": "./dist/module.js"
         }
     },
+    "files": [
+        "dist",
+        "src",
+        "types",
+        "README.md",
+        "QUICKSTART.md",
+        "MIGRATION.md",
+        "CHANGELOG.md",
+        "LICENSE.md"
+    ],
     "scripts": {
         "dev": "python3 -m http.server 8080",
         "dev:parcel": "parcel playground.html --open",

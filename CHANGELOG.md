@@ -31,6 +31,14 @@ output, so this cannot silently come back.
 - **Tests:** the default request-options expectation was updated for the
   `same-origin` mode change.
 
+### Packaging — what ships
+
+The published artifact is now an allow-list (`files` in `package.json`): `dist/`,
+`src/`, `types/`, `README.md`, `QUICKSTART.md`, `MIGRATION.md`, `CHANGELOG.md`,
+`LICENSE.md`. It no longer ships the Parcel build cache, the `schemas/` fixture
+Laravel app, `.github/workflows/`, or repo scratch files — 34 files instead of
+133, and ~253 kB unpacked instead of ~2.5 MB.
+
 ## 3.0.0 and earlier
 
 Earlier releases are tracked by git tags (`v3.0.0`, `2.0.x`, `1.x`) rather than in
