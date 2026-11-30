@@ -26,6 +26,7 @@
         "test:watch": "node --test --watch test/*.test.js",
         "types:generate": "node scripts/generate-types.mjs schemas types/entries.generated.d.ts",
         "types:schema": "bash scripts/run-streams-schema.sh",
+        "schemas:check": "git diff --exit-code -- ':(glob)schemas/*.schema.json' || (echo 'schemas/*.schema.json is dirty: it no longer matches the output of streams:schema. Run `npm run types:schema` and commit schemas/.' && exit 1)",
         "types:sync": "npm run types:schema && npm run types:generate",
         "types:check": "npm run types:generate && git diff --exit-code -- types/"
     },

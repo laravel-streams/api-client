@@ -37,6 +37,9 @@ jobs:
       - name: Regenerate schemas with streams:schema
         run: npm run types:schema
 
+      - name: Fail on uncommitted schema drift
+        run: npm run schemas:check
+
       - name: Regenerate types and fail on drift
         run: npm run types:check
 

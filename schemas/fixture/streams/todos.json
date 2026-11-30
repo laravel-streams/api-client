@@ -12,7 +12,8 @@
             "required": true,
             "unique": true,
             "config": {
-                "default": true
+                "default": true,
+                "generator": "\\App\\Support\\SchemaDefaults::uuid"
             }
         },
         {
@@ -20,7 +21,7 @@
             "type": "datetime",
             "required": true,
             "config": {
-                "default": "now"
+                "default": "2020-01-01 00:00:00"
             }
         },
         {
