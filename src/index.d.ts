@@ -260,6 +260,20 @@ export declare class CriteriaMiddleware extends Middleware {
     request(request: FetchRequest, client: Client): Promise<FetchRequest>;
 }
 
+/**
+ * Same-origin Laravel CSRF. Skips GET/HEAD, then sends the token found in the
+ * csrf-token meta tag as X-CSRF-TOKEN, falling back to the XSRF-TOKEN cookie
+ * (URI-decoded) as X-XSRF-TOKEN. Both lookups return null when there is no
+ * document, so the middleware is inert and safe under Node/SSR.
+ */
+export declare class CsrfMiddleware extends Middleware {
+    request(request: FetchRequest, client: Client): Promise<FetchRequest>;
+    /** Content of <meta name="csrf-token">, or null when absent or headless. */
+    metaToken(): string | null;
+    /** Decoded XSRF-TOKEN cookie value, or null when absent or headless. */
+    cookieToken(): string | null;
+}
+
 export declare class ETagMiddleware extends Middleware {
     request(request: FetchRequest, client: Client): Promise<FetchRequest>;
     response(response: ApiResponse, client: Client): Promise<ApiResponse>;

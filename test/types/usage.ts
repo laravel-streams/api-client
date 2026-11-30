@@ -11,6 +11,7 @@ import {
     FetchRequest,
     AuthorizationMiddleware,
     CriteriaMiddleware,
+    CsrfMiddleware,
     ETagMiddleware,
     Middleware,
     QueryMiddleware,
@@ -38,6 +39,7 @@ const client = new Client({
         new ResponseDataMiddleware(),
         new CriteriaMiddleware(),
         new ETagMiddleware(),
+        new CsrfMiddleware(),
     ],
 });
 
@@ -47,6 +49,13 @@ client.use(new AuthorizationMiddleware());
 const query = new QueryMiddleware();
 query.priority(90, 'request');
 const base: Middleware = query;
+
+// CsrfMiddleware takes no constructor options and both token lookups are
+// null outside a browser (Node/SSR safe).
+const csrf = new CsrfMiddleware();
+const csrfToken: string | null = csrf.metaToken();
+const xsrfToken: string | null = csrf.cookieToken();
+const csrfBase: Middleware = csrf;
 
 const streams: Streams = client.streams;
 const entries: Entries = client.entries;
@@ -177,4 +186,4 @@ async function catchValidation(): Promise<void> {
     }
 }
 
-void [client, base, entries, criteria, compiled, catchValidation, exercise];
+void [client, base, entries, criteria, compiled, catchValidation, exercise, csrf, csrfBase, csrfToken, xsrfToken];
