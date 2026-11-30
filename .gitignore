@@ -21,3 +21,4 @@ src2
 schemas/.schema-output
 schemas/fixture/vendor
 schemas/fixture/.env
+/schemas/schemas/
