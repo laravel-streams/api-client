@@ -4,9 +4,9 @@
 // scripts/generate-types.mjs from streams:schema output committed under
 // schemas/. Everything below is hand-written to describe the runtime API.
 
-import type { StreamEntryMap, StreamId } from '../types/entries.generated';
+import type { StreamEntryMap, StreamId } from '../types/entries.generated.js';
 
-export * from '../types/entries.generated';
+export * from '../types/entries.generated.js';
 
 export type ResponseType = 'json' | 'text' | 'blob' | 'arraybuffer' | 'document' | 'stream';
 

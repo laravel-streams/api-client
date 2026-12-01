@@ -46,5 +46,13 @@ jobs:
       - name: Type-check the declaration files
         run: npx -p typescript tsc --noEmit -p test/types/tsconfig.json
 
+      # `bundler` resolves extensionless relative specifiers, so the gate above cannot see
+      # an ESM-illegal specifier in src/index.d.ts (how 3.1.0 shipped broken for NodeNext).
+      - name: Type-check the declaration files (NodeNext)
+        run: npx -p typescript tsc --noEmit -p test/types/tsconfig.nodenext.json
+
+      - name: Type-check the declaration files (Node16)
+        run: npx -p typescript tsc --noEmit -p test/types/tsconfig.node16.json
+
       - name: Run unit tests
         run: npm test
